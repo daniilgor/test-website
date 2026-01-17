@@ -106,6 +106,94 @@
         grid-column: 1 / -1;
       }
 
+      .agent-card {
+        display: grid;
+        gap: 18px;
+      }
+
+      .agent-launch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .agent-button {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .agent-button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(29, 107, 95, 0.25);
+      }
+
+      .agent-panel {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        background: #fcfbf8;
+        display: none;
+        gap: 16px;
+      }
+
+      .agent-panel.active {
+        display: grid;
+      }
+
+      .agent-form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .agent-form input {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        font-size: 1rem;
+      }
+
+      .agent-quickstarts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .agent-chip {
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        background: #fff;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .agent-response {
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        padding: 16px;
+        color: var(--muted);
+      }
+
+      .agent-response strong {
+        color: var(--accent);
+      }
+
+      .agent-disclaimer {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
       footer {
         padding: 32px 20px;
         border-top: 1px solid var(--border);
@@ -172,11 +260,129 @@
             <li>Daniil Gorbatenko</li>
           </ul>
         </section>
+
+        <section class="card full-width agent-card">
+          <div class="agent-launch">
+            <div>
+              <h2>Meet the Anti-Aging Advice Agent</h2>
+              <p class="tagline">Evidence-minded guidance for everyday healthspan goals.</p>
+            </div>
+            <button class="agent-button" id="agentToggle" type="button">
+              Launch agent
+            </button>
+          </div>
+
+          <div class="agent-panel" id="agentPanel">
+            <div class="agent-form">
+              <label for="agentInput"><strong>Ask the agent anything</strong></label>
+              <input
+                id="agentInput"
+                type="text"
+                placeholder="Example: How can I improve sleep for longevity?"
+              />
+              <div class="agent-quickstarts">
+                <button class="agent-chip" type="button" data-prompt="Sleep & recovery checklist">
+                  Sleep & recovery checklist
+                </button>
+                <button class="agent-chip" type="button" data-prompt="Beginner nutrition upgrades">
+                  Beginner nutrition upgrades
+                </button>
+                <button class="agent-chip" type="button" data-prompt="Movement plan for busy weeks">
+                  Movement plan for busy weeks
+                </button>
+                <button class="agent-chip" type="button" data-prompt="Stress reset ideas">
+                  Stress reset ideas
+                </button>
+              </div>
+              <button class="agent-button" id="agentSubmit" type="button">
+                Get advice
+              </button>
+            </div>
+
+            <div class="agent-response" id="agentResponse">
+              <strong>Agent says:</strong>
+              <p>Launch the agent to get tailored, non-medical longevity tips.</p>
+            </div>
+
+            <p class="agent-disclaimer">
+              This agent offers general wellness information and is not a substitute for medical
+              advice. Always consult a licensed professional for personal guidance.
+            </p>
+          </div>
+        </section>
       </div>
     </main>
 
     <footer>
       Make Age a Number focuses on accessible anti-aging knowledge.
     </footer>
+
+    <script>
+      const agentToggle = document.getElementById("agentToggle");
+      const agentPanel = document.getElementById("agentPanel");
+      const agentInput = document.getElementById("agentInput");
+      const agentSubmit = document.getElementById("agentSubmit");
+      const agentResponse = document.getElementById("agentResponse");
+      const quickstartButtons = document.querySelectorAll(".agent-chip");
+
+      const adviceDeck = [
+        "Prioritize consistent sleep: set a fixed bedtime, dim lights 90 minutes before bed, and keep your room cool and dark.",
+        "Anchor your mornings with light exposure and hydration to support circadian rhythm and energy.",
+        "Build meals around protein + fiber + color: aim for 25-35g protein and at least two plants per meal.",
+        "Mix zone 2 cardio with strength training 2-4x weekly for metabolism, muscle, and mitochondrial support.",
+        "Schedule micro-recovery: 5-minute walks, box breathing, and a tech break every 90 minutes.",
+        "Track one metric at a time (sleep duration, steps, or strength) so improvements are measurable."
+      ];
+
+      const focusTracks = {
+        "Sleep & recovery checklist":
+          "Sleep focus: keep a consistent wake time, stop caffeine 8 hours before bed, use a wind-down ritual, and aim for 7-9 hours.",
+        "Beginner nutrition upgrades":
+          "Nutrition focus: add protein at breakfast, swap refined snacks for whole foods, and build half your plate with vegetables.",
+        "Movement plan for busy weeks":
+          "Movement focus: 2 short strength sessions + 3 brisk 20-minute walks; use stairs and stretch after sitting.",
+        "Stress reset ideas":
+          "Stress focus: 4-7-8 breathing, journaling for 5 minutes, and a 20-minute nature walk to reset the nervous system."
+      };
+
+      const updateResponse = (prompt) => {
+        const starter = focusTracks[prompt] || "General longevity focus:";
+        const bonus = adviceDeck[Math.floor(Math.random() * adviceDeck.length)];
+        agentResponse.innerHTML = `
+          <strong>Agent says:</strong>
+          <p><em>${prompt}</em></p>
+          <p>${starter}</p>
+          <p>${bonus}</p>
+          <p>Want more detail? Ask a follow-up question.</p>
+        `;
+      };
+
+      agentToggle.addEventListener("click", () => {
+        agentPanel.classList.toggle("active");
+        if (agentPanel.classList.contains("active")) {
+          agentToggle.textContent = "Close agent";
+          agentInput.focus();
+        } else {
+          agentToggle.textContent = "Launch agent";
+        }
+      });
+
+      agentSubmit.addEventListener("click", () => {
+        const prompt = agentInput.value.trim();
+        if (!prompt) {
+          agentInput.focus();
+          return;
+        }
+        updateResponse(prompt);
+      });
+
+      quickstartButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const prompt = button.dataset.prompt;
+          agentInput.value = prompt;
+          updateResponse(prompt);
+        });
+      });
+    </script>
   </body>
 </html>
